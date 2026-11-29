@@ -7,7 +7,10 @@ final class AuthInitial extends AuthState {}
 
 final class LoginLoadingState extends AuthState {}
 final class LoginSuccesState extends AuthState {}
-final class LoginErrorState extends AuthState {}
+final class LoginErrorState extends AuthState {
+  final String message;
+  LoginErrorState(this.message);
+}
 
 
 final class RegisterLoadingState extends AuthState {}

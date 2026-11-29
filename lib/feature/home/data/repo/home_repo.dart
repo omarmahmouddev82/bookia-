@@ -1,7 +1,11 @@
 import 'package:bookia/core/networking/api_endpoints.dart';
+import 'package:bookia/core/networking/api_error_handling.dart';
 import 'package:bookia/core/networking/dio_factory.dart';
 import 'package:bookia/feature/home/data/models/books_model.dart';
+import 'package:bookia/feature/home/data/models/slider_model.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+
 
 class HomeRepo {
   // book model
@@ -24,14 +28,14 @@ class HomeRepo {
   // search
   static Future<List<Products?>?> search (String text) async{
     try{
-      final Response = await DioFactory.dio?.get(
+      final response = await DioFactory.dio?.get(
         ApiEndpoints.search,
         queryParameters: {
           "name": text
         }
       );
-      if (Response?.statusCode==200) {
-        BooksModel booksModel = BooksModel.fromJson(Response?.data);
+      if (response?.statusCode==200) {
+        BooksModel booksModel = BooksModel.fromJson(response?.data);
         return booksModel.data?.products;
       }
       else {
@@ -43,16 +47,22 @@ class HomeRepo {
     }
   }
 
+  // slider home
+  static Future<SliderModel?> getSliders() async {
+  final response = await DioFactory.dio!.get(ApiEndpoints.sliders);
+  return SliderModel.fromJson(response.data);
+}
+
   // cart product 
   static Future<bool> addToCart (int productId) async{
     try{
-      final Response = await DioFactory.dio?.post(
+      final response = await DioFactory.dio?.post(
         ApiEndpoints.addToCart,
         data: {
           "product_id" : productId
         }
       );
-      if (Response?.statusCode == 201){
+      if (response?.statusCode == 201){
         return true;
       }
       else{
@@ -61,6 +71,30 @@ class HomeRepo {
     }
     catch(e){
       return false;
+    }
+  }
+
+    // error handling
+    static Future<SliderModel?> getSlider() async {
+    try {
+      final response = await DioFactory.dio?.get(ApiEndpoints.sliders);
+
+      debugPrint('Slider Status: ${response?.statusCode}');
+      debugPrint('Slider Response: ${response?.data}');
+
+      if (response?.statusCode == 200 && response?.data != null) {
+        return SliderModel.fromJson(Map<String, dynamic>.from(response!.data));
+      }
+      return null;
+    } 
+    on DioException catch (e) {
+      debugPrint('Slider Error: $e');
+      throw ApiErrorHandler.handleDioException(e);
+    } 
+    catch (e, stackTrace) {
+      debugPrint('Slider Error: $e');
+      print(stackTrace);
+      throw Exception('Something went wrong. Please try again.');
     }
   }
 }

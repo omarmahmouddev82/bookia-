@@ -82,4 +82,4 @@ class Products {
         _data["category"] = category;
         return _data;
     }
-}
+} 

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "374126385259",
+    "project_id": "bookia-521c7",
+    "storage_bucket": "bookia-521c7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:374126385259:android:54dca31e64daa7de1e392e",
+        "android_client_info": {
+          "package_name": "com.example.bookia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAotgoQmCQL3DYOC2kjLT0UYbyAX4OjFDQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

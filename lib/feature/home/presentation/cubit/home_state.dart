@@ -19,6 +19,18 @@ final class SearchSuccess extends HomeState{
   SearchSuccess(this.products);
 }
 
+class GetSlidersLoading extends HomeState {}
+
+class GetSlidersSuccess extends HomeState {
+  final SliderModel? sliders;
+  GetSlidersSuccess(this.sliders);
+}
+
+class GetSlidersError extends HomeState {
+  final String message;
+  GetSlidersError(this.message);
+}
+
 final class AddToCartLoading extends HomeState{}
 final class AddToCartSuccess extends HomeState{}
 final class AddToCartError extends HomeState{}

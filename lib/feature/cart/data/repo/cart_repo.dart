@@ -36,14 +36,16 @@ class CartRepo {
       debugPrint('Add to Cart Data: ${response?.data}');
 
       return response?.statusCode == 200 || response?.statusCode == 201;
-    } on DioException catch (e) {
+    } 
+    on DioException catch (e) {
       debugPrint('Add to Cart Error: ${e.message}');
       debugPrint('Add to Cart Status: ${e.response?.statusCode}');
       debugPrint('Add to Cart Response: ${e.response?.data}');
       debugPrint('Add to Cart URL: ${e.requestOptions.uri}');
 
       return false;
-    } catch (e) {
+    } 
+    catch (e) {
       debugPrint('Add to Cart Status: $e');
       return false;
     }
@@ -63,10 +65,12 @@ class CartRepo {
       debugPrint('Update Cart Response: ${response?.data}');
 
       return response?.statusCode == 200 || response?.statusCode == 201;
-    } on DioException catch (e) {
+    } 
+    on DioException catch (e) {
       debugPrint('Update Cart Error: ${e.response?.data}');
       return false;
-    } catch (e) {
+    } 
+    catch (e) {
       debugPrint('Update Cart Unknown Error: $e');
       return false;
     }
@@ -83,10 +87,12 @@ class CartRepo {
       debugPrint('Remove Cart Response: ${response?.data}');
 
       return response?.statusCode == 200 || response?.statusCode == 201;
-    } on DioException catch (e) {
+    } 
+    on DioException catch (e) {
       debugPrint('Remove Cart Error: ${e.response?.data}');
       return false;
-    } catch (e) {
+    } 
+    catch (e) {
       debugPrint('Remove Cart Unknown Error: $e');
       return false;
     }

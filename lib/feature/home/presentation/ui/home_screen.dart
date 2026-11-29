@@ -3,6 +3,7 @@ import 'package:bookia/feature/home/data/models/books_model.dart';
 import 'package:bookia/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/feature/home/presentation/ui/widgets/book_item.dart';
 import 'package:bookia/feature/home/presentation/ui/widgets/home_app_bar.dart';
+import 'package:bookia/feature/home/presentation/ui/widgets/home_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,6 +25,8 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HomeAppBar(),
+                24.verticalSpace,
+                HomeBanner(),
                 24.verticalSpace,
                 BlocBuilder<HomeCubit, HomeState>(
                   buildWhen: (previous, current) =>
@@ -76,6 +79,7 @@ class HomeScreen extends StatelessWidget {
                     }
                   },
                 ),
+                // add to cart
                 BlocListener<HomeCubit, HomeState>(
                   listener: (context, state) {
                     if (state is AddToCartLoading) {

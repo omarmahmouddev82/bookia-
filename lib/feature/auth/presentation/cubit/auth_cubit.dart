@@ -8,11 +8,11 @@ class AuthCubit extends Cubit<AuthState> {
   AuthCubit() :super(AuthInitial());
   login({required String email, required String password}) async {
     emit(LoginLoadingState());
-    final response = await AuthRepo.login(email: email, Password: password);
-    if (response) {
+    final response = await AuthRepo.login(email: email, password: password);
+    if (response == null) {
       emit(LoginSuccesState());
     } else {
-      emit(LoginErrorState());
+      emit(LoginErrorState(response));
     }
   }
   register({

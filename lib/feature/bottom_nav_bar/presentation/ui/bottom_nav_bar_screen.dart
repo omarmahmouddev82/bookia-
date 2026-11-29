@@ -31,7 +31,7 @@ class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
               index: currentIndex,
               children: [
                 BlocProvider(
-                  create: (_) => HomeCubit()..getBestSellerBooks(),
+                  create: (_) => HomeCubit()..getBestSellerBooks()..getSliders(),
                   child: HomeScreen(
                     onNavigateToCart: () {
                       setState(() {
