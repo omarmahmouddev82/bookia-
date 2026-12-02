@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTextStyle {
+  static TextStyle dmRegular36 = TextStyle(
+    fontSize: 36.sp,
+    fontWeight: FontWeight.w400,
+  );
   static TextStyle dmRegular30= TextStyle(
     fontSize: 30,
     color: AppColor.darkColor,
