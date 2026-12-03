@@ -1,4 +1,4 @@
-<img width="442" height="978" alt="search result screen" src="https://github.com/user-attachments/assets/7af72d39-cf40-407d-b58b-cae8454c49dc" /><img width="435" height="983" alt="search screen" src="https://github.com/user-attachments/assets/fcf93dcb-8e26-45ae-9803-0ee2d6bae7a7" />
+
 # Bookia App 📚
 
 A Flutter mobile application for an online bookstore featuring a complete shopping experience, clean architecture, responsive layouts, and highly reusable components.
