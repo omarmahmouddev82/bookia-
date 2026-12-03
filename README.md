@@ -14,7 +14,7 @@ A Flutter mobile application for an online bookstore featuring a complete shoppi
   </tr>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/8d5c728c-d08c-48e8-b14d-ffbda2644683" width="180"></td>
-    <td><img src="https://github.com/user-attachments/assets/80e086a0-c68b-4ab5-b7f9-53ddb892e6c6" width="180"></td>
+    <td><img src="https://github.com/user-attachments/assets/1f2f45f1-06dc-49cf-a6b6-a7e289d2db05" width="180"></td>
     <td><img src="https://github.com/user-attachments/assets/a2c6b109-4a74-4f3a-9813-cc918317ca1e" width="180"></td>
     <td><img src="https://github.com/user-attachments/assets/971cb262-c9d9-4d70-87c6-bcf525c1b383" width="180"></td>
 
