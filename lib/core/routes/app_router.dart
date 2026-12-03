@@ -8,6 +8,7 @@ import 'package:bookia/feature/bottom_nav_bar/presentation/ui/bottom_nav_bar_scr
 import 'package:bookia/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/feature/home/presentation/ui/search_screen.dart';
 import 'package:bookia/feature/welcome/presentation/ui/welcome_screen.dart';
+import 'package:bookia/feature/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -29,7 +30,7 @@ class AppRouter {
 
       case AppRoutes.registerScreen:
         return MaterialPageRoute(builder: (_) => const RegisterScreen());
-      
+
       case AppRoutes.bottomNavbarScreen:
         return MaterialPageRoute(builder: (_) => const BottomNavBarScreen());
 
@@ -40,11 +41,17 @@ class AppRouter {
             child: const SearchScreen(),
           ),
         );
+
       case AppRoutes.bookDetailsScreen:
-        int id = settings.arguments as int;
+        final args = settings.arguments as Map<String, dynamic>;
+        final int id = args['id'];
+        final WishlistCubit wishlistCubit = args['wishlistCubit'];
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => BookDetailsCubit()..getDetails(id),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => BookDetailsCubit()..getDetails(id)),
+              BlocProvider.value(value: wishlistCubit),
+            ],
             child: const BookDetailsScreen(),
           ),
         );

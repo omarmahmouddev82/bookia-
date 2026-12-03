@@ -32,7 +32,7 @@ class BookDetailsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           16.verticalSpace,
-                          const ProductHeader(),
+                          ProductHeader(productId: details?.id),
                           24.verticalSpace,
                           ProductImage(image: details?.image ?? ""),
                           24.verticalSpace,
@@ -42,15 +42,11 @@ class BookDetailsScreen extends StatelessWidget {
                           ),
                           16.verticalSpace,
                           ProductPrice(
-                            price: double.tryParse(
-                                    details?.price?.toString() ?? "0") ??
-                                0,
+                            price: double.tryParse(details?.price?.toString() ?? "0") ?? 0,
                           ),
                           8.verticalSpace,
                           ProductStock(
-                            stock: int.tryParse(
-                                    details?.stock?.toString() ?? "0") ??
-                                0,
+                            stock: int.tryParse(details?.stock?.toString() ?? "0") ??0,
                           ),
                           16.verticalSpace,
                           ProductDescription(

@@ -2,6 +2,7 @@ import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_color.dart';
 import 'package:bookia/feature/home/data/models/books_model.dart';
 import 'package:bookia/feature/home/presentation/cubit/home_cubit.dart';
+import 'package:bookia/feature/wishlist/presentation/cubit/wishlist_cubit.dart'; // اتضاف
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,7 +18,10 @@ class BookItem extends StatelessWidget {
         Navigator.pushNamed(
           context,
           AppRoutes.bookDetailsScreen,
-          arguments: product?.id,
+          arguments: {
+            'id': product?.id,
+            'wishlistCubit': context.read<WishlistCubit>(),
+          },
         );
       },
       child: Container(
