@@ -1,16 +1,42 @@
+<h1 align="center">📚 Bookia App </h1>
 
-# Bookia App 📚
+<p align="center">
+  A Flutter mobile app for an online bookstore with a complete shopping experience,
+  clean architecture, responsive layouts, and reusable components.
+</p>
 
-A Flutter mobile application for an online bookstore featuring a complete shopping experience, clean architecture, responsive layouts, and highly reusable components.
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white" />
+  <img src="https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white" />
+  <img src="https://img.shields.io/badge/State-Bloc%20%2F%20Cubit-blue" />
+  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-green" />
+</p>
 
 ---
 
+## ✨ Features
+
+- 🔐 Authentication (Login / Register) with real-time error messages
+- 🏠 Home with auto-scrolling banner sliders and best-seller books
+- 🔎 Book search
+- 📖 Book details with add to cart and wishlist
+- ❤️ Wishlist (add / remove)
+- 🛒 Cart with quantity controls
+- 💳 Checkout and order confirmation
+- 👤 Profile
+- 🌍 Arabic & English support
+
+---
+
+## 📸 Screenshots
+
+### Onboarding & Auth
 <table>
   <tr>
-    <td align="center"><b>Splash Screen</b></td>
-    <td align="center"><b>Welcome Screen</b></td>
-    <td align="center"><b>Login Screen</b></td>
-    <td align="center"><b>Register Screen</b></td>
+    <td align="center"><b>Splash</b></td>
+    <td align="center"><b>Welcome</b></td>
+    <td align="center"><b>Login</b></td>
+    <td align="center"><b>Register</b></td>
   </tr>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/8d5c728c-d08c-48e8-b14d-ffbda2644683" width="180"></td>
@@ -20,13 +46,13 @@ A Flutter mobile application for an online bookstore featuring a complete shoppi
   </tr>
 </table>
 
-
+### Home & Search
 <table>
   <tr>
-    <td align="center"><b>Home Screen</b></td>
-    <td align="center"><b>Search Screen</b></td>
-    <td align="center"><b>search result screen</b></td>
-    <td align="center"><b>Details Screen</b></td>
+    <td align="center"><b>Home</b></td>
+    <td align="center"><b>Search</b></td>
+    <td align="center"><b>Search Results</b></td>
+    <td align="center"><b>Details</b></td>
   </tr>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/6509c17e-9295-4dc9-aa8c-430eeb43cae1" width="180"></td>
@@ -36,13 +62,13 @@ A Flutter mobile application for an online bookstore featuring a complete shoppi
   </tr>
 </table>
 
-
+### save & Shopping
 <table>
   <tr>
-    <td align="center"><b>wishlist screen</b></td>
-    <td align="center"><b>cart screen</b></td>
-    <td align="center"><b>checkout screen</b></td>
-    <td align="center"><b>order success screen</b></td>
+    <td align="center"><b>Wishlist</b></td>
+    <td align="center"><b>Cart</b></td>
+    <td align="center"><b>Checkout</b></td>
+    <td align="center"><b>Order Success</b></td>
   </tr>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/3f4ab153-a734-4540-911f-7479fc4d0e97" width="180"></td>
@@ -54,17 +80,69 @@ A Flutter mobile application for an online bookstore featuring a complete shoppi
 
 ---
 
-### Tech Stack & Features 🛠️
-- **Flutter & Dart** - Cross-platform mobile development.
-- **State Management** - Flutter Bloc (`Cubit`).
-- **Localization** - `easy_localization` for Arabic and English support.
-- **Responsive Design** - `flutter_screenutil` for perfect scaling across all devices.
-- **Routing** - Named routing system with custom `AppRouter`.
-- **Custom UI System** - Reusable components (`AppButton`, custom text styles, and theme configurations).
+## 🛠️ Tech Stack
+
+| Category | Package |
+|---|---|
+| Framework | Flutter & Dart |
+| State management | `flutter_bloc` (Cubit) |
+| Networking | `dio` |
+| Localization | `easy_localization` |
+| Responsive UI | `flutter_screenutil` |
+| Loading UI | `skeletonizer` |
+| Assets codegen | `flutter_gen` |
+| Local storage | `shared_preferences` |
+| SVG | `flutter_svg` |
 
 ---
 
-### Getting Started 🚀
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/omarmahmouddev82/bookia-.git](https://github.com/omarmahmouddev82/bookia-.git)
+## 🏗️ Architecture
+
+The project follows a feature-first structure with a clean separation between data and presentation:
+
+```
+lib/
+├── core/
+│   ├── networking/     # Dio setup, endpoints, error handling
+│   ├── routes/         # AppRouter & route names
+│   ├── theme/          # Colors & text styles
+│   ├── utils/          # Constants & validators
+│   └── widgets/        # Reusable widgets (AppButton, ...)
+├── feature/
+│   └── <feature>/
+│       ├── data/       # models, repo
+│       └── presentation/
+│           ├── cubit/  # state management
+│           └── ui/     # screens & widgets
+└── gen/                # Generated assets
+```
+
+---
+
+## 🚀 Getting Started
+
+**Prerequisites:** Flutter SDK installed ([guide](https://docs.flutter.dev/get-started/install)).
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/omarmahmouddev82/bookia-.git
+
+# 2. Go to the project folder
+cd bookia-
+
+# 3. Install dependencies
+flutter pub get
+
+# 4. Generate assets (flutter_gen)
+dart run build_runner build
+
+# 5. Run the app
+flutter run
+```
+
+---
+
+## 👨‍💻 Author
+
+**Omar Mahmoud**
+[GitHub](https://github.com/omarmahmouddev82)
