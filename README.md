@@ -78,6 +78,16 @@
   </tr>
 </table>
 
+### profile
+<table>
+  <tr>
+    <td align="center"><b>Profile</b></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/4bda6d91-79df-47f8-9ce0-168e6e81add5" width="180"></td>
+  </tr>
+</table>
+
 ---
 
 ## 🛠️ Tech Stack
