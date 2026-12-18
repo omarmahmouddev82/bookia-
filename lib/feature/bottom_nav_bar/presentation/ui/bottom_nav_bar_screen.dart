@@ -20,6 +20,21 @@ class BottomNavBarScreen extends StatefulWidget {
 
 class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
   int currentIndex = 0;
+  final cartCubit = CartCubit()..getCartData();
+
+  @override
+  void dispose() {
+    cartCubit.close();
+    super.dispose();
+  }
+
+  // change tab, refresh cart
+  void changeTab(int index) {
+    if (index == 2) cartCubit.getCartData();
+    setState(() {
+      currentIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,20 +49,13 @@ class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
               BlocProvider(
                 create: (_) => HomeCubit()..getBestSellerBooks()..getSliders(),
                 child: HomeScreen(
-                  onNavigateToCart: () {
-                    setState(() {
-                      currentIndex = 2;
-                    });
-                  },
+                  onNavigateToCart: () => changeTab(2),
                 ),
               ),
 
               const WishlistScreen(),
 
-              BlocProvider(
-                create: (_) => CartCubit()..getCartData(),
-                child: CartScreen(),
-              ),
+              BlocProvider.value(value: cartCubit, child: CartScreen()),
 
               BlocProvider(
                 create: (_) => ProfileCubit()..getProfileData(),
@@ -57,11 +65,7 @@ class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
           ),
           bottomNavigationBar: BottomNavigationBar(
             currentIndex: currentIndex,
-            onTap: (index) {
-              setState(() {
-                currentIndex = index;
-              });
-            },
+            onTap: changeTab,
             type: BottomNavigationBarType.fixed,
             backgroundColor: AppColor.backGround,
             selectedItemColor: AppColor.mainColor,
