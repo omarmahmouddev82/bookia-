@@ -31,7 +31,6 @@ class PasswordChangedScreen extends StatelessWidget {
                 ),
               ),
               8.verticalSpace,
-              // two lines text
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 40.w),
                 child: Text(
@@ -47,7 +46,6 @@ class PasswordChangedScreen extends StatelessWidget {
               40.verticalSpace,
               AppButton(
                 title: 'Back to Login',
-                // back to login
                 onTap: () => Navigator.popUntil(
                   context,
                   (route) => route.settings.name == AppRoutes.loginScreen,

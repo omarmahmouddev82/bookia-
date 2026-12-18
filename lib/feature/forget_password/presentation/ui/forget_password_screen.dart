@@ -31,7 +31,9 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
 
   void sendCode() {
     if (!(formKey.currentState?.validate() ?? false)) return;
+    // Temporary: server returns 500 on send code, so skip it
     goToOtp();
+    // context.read<ForgetPasswordCubit>().sendCode(emailController.text.trim());
   }
 
   // open otp screen

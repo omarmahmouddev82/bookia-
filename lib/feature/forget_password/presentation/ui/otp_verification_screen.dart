@@ -39,7 +39,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
       );
       return;
     }
-    // TODO: remove, server 500
+    // Temporary: no real code arrives (server 500), so skip check
     goToNewPassword();
     // context.read<ForgetPasswordCubit>().checkCode(email, codeController.text);
   }

@@ -29,7 +29,7 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
 
   void resetPassword() {
     if (!(formKey.currentState?.validate() ?? false)) return;
-    // TODO: reset password, then go
+    // Temporary: reset not linked, no real code (server 500)
     goToPasswordChanged();
   }
 
