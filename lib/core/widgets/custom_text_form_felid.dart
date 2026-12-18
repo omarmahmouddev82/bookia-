@@ -56,7 +56,8 @@ class _CustomTextFormFelidState extends State<CustomTextFormFelid> {
               isObsecure =! isObsecure;
             });
           },
-          child: const Icon(Icons.visibility)
+          // icon follows state
+          child: Icon(isObsecure ? Icons.visibility : Icons.visibility_off)
         ): null,
       ),
       cursorColor: AppColor.mainColor,
