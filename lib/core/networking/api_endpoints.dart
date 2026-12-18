@@ -8,8 +8,6 @@ class ApiEndpoints {
   static const String bestSeller = "products-bestseller";
   static const String search = "products-search";
   static const String bookDetails = "products/";
-  static const String profile = "profile";
-  static const String updateProfile = "update-profile";
   static const String addToCart = "add-to-cart";
   static const String cart = "cart";
   static const String updateCart = "update-cart";
@@ -17,4 +15,7 @@ class ApiEndpoints {
   static const String wishlist = "wishlist";
   static const String addToWishlist = "add-to-wishlist";
   static const String removeFromWishlist = "remove-from-wishlist";
+  static const String profile = "profile";
+  static const String updateProfile = "update-profile";
+  static const String updatePassword = "update-password";
 }

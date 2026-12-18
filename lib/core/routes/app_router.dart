@@ -14,6 +14,8 @@ import 'package:bookia/feature/profile/presentation/cubit/profile_cubit.dart';
 import 'package:bookia/feature/profile/presentation/ui/edit_profile_screen.dart';
 import 'package:bookia/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/feature/home/presentation/ui/search_screen.dart';
+import 'package:bookia/feature/update_password/presentation/cubit/update_password_cubit.dart';
+import 'package:bookia/feature/update_password/presentation/ui/update_password_screen.dart';
 import 'package:bookia/feature/welcome/presentation/ui/welcome_screen.dart';
 import 'package:bookia/feature/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:flutter/material.dart';
@@ -68,15 +70,6 @@ class AppRouter {
           builder: (_) => const PasswordChangedScreen(),
         );
 
-      case AppRoutes.editProfileScreen:
-        final profileCubit = settings.arguments as ProfileCubit;
-        return MaterialPageRoute(
-          builder: (_) => BlocProvider.value(
-            value: profileCubit,
-            child: const EditProfileScreen(),
-          ),
-        );
-
       case AppRoutes.registerScreen:
         return MaterialPageRoute(builder: (_) => const RegisterScreen());
 
@@ -102,6 +95,23 @@ class AppRouter {
               BlocProvider.value(value: wishlistCubit),
             ],
             child: const BookDetailsScreen(),
+          ),
+        );
+
+      case AppRoutes.editProfileScreen:
+        final profileCubit = settings.arguments as ProfileCubit;
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider.value(
+            value: profileCubit,
+            child: const EditProfileScreen(),
+          ),
+        );
+      
+      case AppRoutes.updatePasswordScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => UpdatePasswordCubit(),
+            child: const UpdatePasswordScreen(),
           ),
         );
 

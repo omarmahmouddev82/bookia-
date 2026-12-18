@@ -66,6 +66,8 @@ class ProfileScreen extends StatelessWidget {
             ),
             24.verticalSpace,
             ProfileOptionItem(title: "My Order", onTap: () {}),
+
+            // edit profile
             ProfileOptionItem(
               title: "Edit Profile",
               onTap: () {
@@ -76,7 +78,17 @@ class ProfileScreen extends StatelessWidget {
                 );
               },
             ),
-            ProfileOptionItem(title: "Reset Password", onTap: () {}),
+
+            // reset password
+            ProfileOptionItem(
+              title: "Reset Password", 
+              onTap: () {
+                Navigator.pushNamed(
+                  context,
+                  AppRoutes.updatePasswordScreen,
+                );
+              }
+            ),
             ProfileOptionItem(title: "FAQ", onTap: () {}),
             ProfileOptionItem(title: "Contact Us", onTap: () {}),
             ProfileOptionItem(title: "Privacy & Terms", onTap: () {}),
