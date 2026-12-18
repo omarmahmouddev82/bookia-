@@ -78,5 +78,10 @@ class ApiErrorHandler {
     }
   }
 
-  static handle(Object e) {}
+  static String handle(Object e) {
+    if (e is DioException) {
+      return handleDioException(e);
+    }
+    return 'Something went wrong. Please try again.';
+  }
 }

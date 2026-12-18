@@ -53,8 +53,12 @@ class _LoginFormState extends State<LoginForm> {
           Navigator.pop(context);
           showDialog(
             context: context,
-            builder: (context) => const AlertDialog(
-              content: Text("Error", textAlign: TextAlign.center),
+            builder: (context) => AlertDialog(
+              content: Text(
+                state.message,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+              ),
             ),
           );
         }
@@ -94,10 +98,22 @@ class _LoginFormState extends State<LoginForm> {
             12.verticalSpace,
             Align(
               alignment: Alignment.centerRight,
-              child: Text(
-                "Forgot Password?",
-                style: AppTextStyle.dmRegular14,
-                textDirection: TextDirection.ltr,
+              child: InkWell(
+                onTap: () {
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.forgetPasswordScreen,
+                  );
+                },
+                borderRadius: BorderRadius.circular(4.r),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 2.h, horizontal: 4.w),
+                  child: Text(
+                    "Forgot Password?",
+                    style: AppTextStyle.dmRegular14,
+                    textDirection: TextDirection.ltr,
+                  ),
+                ),
               ),
             ),
             32.verticalSpace,

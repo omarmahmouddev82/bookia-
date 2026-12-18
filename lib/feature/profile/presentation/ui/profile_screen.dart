@@ -22,15 +22,23 @@ class ProfileScreen extends StatelessWidget {
             12.verticalSpace,
             BlocBuilder<ProfileCubit, ProfileState>(
               builder: (context, state) {
-                if (state is GetProfileLoading) {
+                if (state is GetProfileLoading || state is ProfileInitial) {
                   return CircularProgressIndicator();
                 } 
                 else if (state is GetProfileSucsess) {
                   return Row(
                     children: [
-                      CircleAvatar(
-                        radius: 36.r,
-                        backgroundImage: Image.network(state.profileData?.image??"").image,
+                      Builder(
+                        builder: (context) {
+                          final image = state.profileData?.image ?? "";
+                          return CircleAvatar(
+                            radius: 36.r,
+                            backgroundColor: AppColor.outlineGray,
+                            backgroundImage: image.isNotEmpty? NetworkImage(image) : null,
+                            child: image.isEmpty?
+                                Icon(Icons.person, size: 36.r, color: AppColor.white) : null,
+                          );
+                        },
                       ),
                       12.horizontalSpace,
                       Expanded(
