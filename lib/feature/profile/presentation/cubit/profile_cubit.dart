@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:bloc/bloc.dart';
 import 'package:bookia/feature/profile/data/models/profile_response_model.dart';
 import 'package:bookia/feature/profile/data/repo/profile_repo.dart';
@@ -26,7 +25,7 @@ class ProfileCubit extends Cubit<ProfileState> {
         emit(GetProfileError());
       }
     } catch (e, stackTrace) {
-      debugPrint('PROFILE CUBIT ERROR: $e');
+      debugPrint('Profile Cubit Error: $e');
       debugPrintStack(stackTrace: stackTrace);
 
       if (!isClosed) {

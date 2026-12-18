@@ -111,7 +111,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   padding: EdgeInsets.symmetric(horizontal: 22.w),
                   child: Column(
                     children: [
-                      16.verticalSpace,
+                      28.verticalSpace,
                       // title in center => stack
                       Stack(
                         alignment: Alignment.center,

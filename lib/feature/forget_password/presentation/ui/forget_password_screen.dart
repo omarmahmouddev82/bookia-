@@ -51,10 +51,12 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
       listener: (context, state) {
         if (state is SendCodeLoading) {
           showLoadingDialog(context);
-        } else if (state is SendCodeSuccess) {
+        } 
+        else if (state is SendCodeSuccess) {
           Navigator.pop(context);
           goToOtp();
-        } else if (state is SendCodeError) {
+        } 
+        else if (state is SendCodeError) {
           Navigator.pop(context);
           showErrorDialog(context, state.message);
         }
