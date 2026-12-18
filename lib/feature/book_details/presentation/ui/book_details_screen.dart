@@ -6,12 +6,26 @@ import 'package:bookia/feature/book_details/presentation/ui/widgets/book_image.d
 import 'package:bookia/feature/book_details/presentation/ui/widgets/book_info.dart';
 import 'package:bookia/feature/book_details/presentation/ui/widgets/book_price.dart';
 import 'package:bookia/feature/book_details/presentation/ui/widgets/book_stock.dart';
+import 'package:bookia/feature/home/data/repo/home_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BookDetailsScreen extends StatelessWidget {
   const BookDetailsScreen({super.key});
+
+  // add book to cart
+  Future<void> addToCart(BuildContext context, int? id) async {
+    if (id == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final added = await HomeRepo.addToCart(id);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(added ? "Added to cart" : "Something went wrong, please try again"),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +73,9 @@ class BookDetailsScreen extends StatelessWidget {
                   ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(22.w, 8.h, 22.w, 16.h),
-                    child: AddToCartButton(onPressed: () {}),
+                    child: AddToCartButton(
+                      onPressed: () => addToCart(context, details?.id),
+                    ),
                   ),
                 ],
               );
