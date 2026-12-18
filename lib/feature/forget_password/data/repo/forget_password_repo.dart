@@ -22,6 +22,24 @@ class ForgetPasswordRepo {
     }
   }
 
+  // check reset code
+  static Future<String?> checkCode(String email, String code) async {
+    try {
+      final response = await DioFactory.dio?.post(
+        ApiEndpoints.checkForgetPassword,
+        data: {"email": email, "verify_code": int.parse(code)},
+      );
+      if (response?.statusCode == 200 || response?.statusCode == 201) {
+        return null;
+      }
+      return "Something went wrong, please try again";
+    } on DioException catch (e) {
+      return _serverMessage(e) ?? ApiErrorHandler.handle(e);
+    } catch (e) {
+      return ApiErrorHandler.handle(e);
+    }
+  }
+
   // server error message
   static String? _serverMessage(DioException e) {
     final data = e.response?.data;

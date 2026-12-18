@@ -17,4 +17,15 @@ class ForgetPasswordCubit extends Cubit<ForgetPasswordState> {
       emit(SendCodeError(error));
     }
   }
+
+  Future<void> checkCode(String email, String code) async {
+    emit(CheckCodeLoading());
+    final error = await ForgetPasswordRepo.checkCode(email, code);
+    if (isClosed) return;
+    if (error == null) {
+      emit(CheckCodeSuccess());
+    } else {
+      emit(CheckCodeError(error));
+    }
+  }
 }

@@ -7,6 +7,7 @@ import 'package:bookia/feature/book_details/presentation/ui/book_details_screen.
 import 'package:bookia/feature/bottom_nav_bar/presentation/ui/bottom_nav_bar_screen.dart';
 import 'package:bookia/feature/forget_password/presentation/cubit/forget_password_cubit.dart';
 import 'package:bookia/feature/forget_password/presentation/ui/forget_password_screen.dart';
+import 'package:bookia/feature/forget_password/presentation/ui/otp_verification_screen.dart';
 import 'package:bookia/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/feature/home/presentation/ui/search_screen.dart';
 import 'package:bookia/feature/welcome/presentation/ui/welcome_screen.dart';
@@ -22,6 +23,7 @@ class AppRouter {
 
       case AppRoutes.loginScreen:
         return MaterialPageRoute(
+          settings: settings,
           builder: (_) {
             return BlocProvider(
               create: (context) => AuthCubit(),
@@ -35,6 +37,15 @@ class AppRouter {
           builder: (_) => BlocProvider(
             create: (_) => ForgetPasswordCubit(),
             child: const ForgetPasswordScreen(),
+          ),
+        );
+
+      case AppRoutes.otpVerificationScreen:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider(
+            create: (_) => ForgetPasswordCubit(),
+            child: const OtpVerificationScreen(),
           ),
         );
 
