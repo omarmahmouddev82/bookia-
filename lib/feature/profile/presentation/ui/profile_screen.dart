@@ -1,7 +1,9 @@
 import 'package:bookia/core/theme/app_color.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/feature/profile/presentation/cubit/profile_cubit.dart';
+import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/feature/profile/presentation/ui/widgets/profile_app_bar.dart';
+import 'package:bookia/feature/profile/presentation/ui/widgets/profile_avatar.dart';
 import 'package:bookia/feature/profile/presentation/ui/widgets/profile_option_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,24 +23,21 @@ class ProfileScreen extends StatelessWidget {
             ProfileAppBar(),
             12.verticalSpace,
             BlocBuilder<ProfileCubit, ProfileState>(
+              // ignore update states
+              buildWhen: (_, state) =>
+                  state is ProfileInitial ||
+                  state is GetProfileLoading ||
+                  state is GetProfileSucsess ||
+                  state is GetProfileError,
               builder: (context, state) {
                 if (state is GetProfileLoading || state is ProfileInitial) {
                   return CircularProgressIndicator();
-                } 
-                else if (state is GetProfileSucsess) {
+                } else if (state is GetProfileSucsess) {
                   return Row(
                     children: [
-                      Builder(
-                        builder: (context) {
-                          final image = state.profileData?.image ?? "";
-                          return CircleAvatar(
-                            radius: 36.r,
-                            backgroundColor: AppColor.outlineGray,
-                            backgroundImage: image.isNotEmpty? NetworkImage(image) : null,
-                            child: image.isEmpty?
-                                Icon(Icons.person, size: 36.r, color: AppColor.white) : null,
-                          );
-                        },
+                      ProfileAvatar(
+                        image: state.profileData?.image,
+                        radius: 36.r,
                       ),
                       12.horizontalSpace,
                       Expanded(
@@ -46,11 +45,11 @@ class ProfileScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              state.profileData?.name??"",
+                              state.profileData?.name ?? "",
                               style: AppTextStyle.dmRegular18,
-                            ), 
+                            ),
                             Text(
-                              state.profileData?.email??"",
+                              state.profileData?.email ?? "",
                               style: AppTextStyle.dmRegular14.copyWith(
                                 color: AppColor.gray80,
                               ),
@@ -60,19 +59,27 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ],
                   );
-                }
-                else {
+                } else {
                   return Text("Error");
                 }
               },
             ),
             24.verticalSpace,
-            ProfileOptionItem(title: "My Order", onTap: (){}),
-            ProfileOptionItem(title: "Edit Profile", onTap: (){}),
-            ProfileOptionItem(title: "Reset Password", onTap: (){}),
-            ProfileOptionItem(title: "FAQ", onTap: (){}),
-            ProfileOptionItem(title: "Contact Us", onTap: (){}),
-            ProfileOptionItem(title: "Privacy & Terms", onTap: (){}),
+            ProfileOptionItem(title: "My Order", onTap: () {}),
+            ProfileOptionItem(
+              title: "Edit Profile",
+              onTap: () {
+                Navigator.pushNamed(
+                  context,
+                  AppRoutes.editProfileScreen,
+                  arguments: context.read<ProfileCubit>(),
+                );
+              },
+            ),
+            ProfileOptionItem(title: "Reset Password", onTap: () {}),
+            ProfileOptionItem(title: "FAQ", onTap: () {}),
+            ProfileOptionItem(title: "Contact Us", onTap: () {}),
+            ProfileOptionItem(title: "Privacy & Terms", onTap: () {}),
           ],
         ),
       ),

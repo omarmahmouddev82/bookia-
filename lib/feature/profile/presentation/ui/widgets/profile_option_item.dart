@@ -7,7 +7,11 @@ import 'package:flutter_svg/svg.dart';
 class ProfileOptionItem extends StatelessWidget {
   final String title;
   final VoidCallback onTap;
-  const ProfileOptionItem({super.key, required this.title, required this.onTap});
+  const ProfileOptionItem({
+    super.key,
+    required this.title,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +41,7 @@ class ProfileOptionItem extends StatelessWidget {
                     ),
                   ),
                 ),
-                IconButton(
-                  onPressed: () {}, 
-                  icon: SvgPicture.asset("assets/icons/arrow.svg")
-                )
+                SvgPicture.asset("assets/icons/arrow.svg"),
               ],
             ),
           ),

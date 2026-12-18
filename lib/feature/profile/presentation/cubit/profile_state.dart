@@ -13,3 +13,12 @@ final class GetProfileSucsess extends ProfileState {
 }
 
 final class GetProfileError extends ProfileState {}
+
+final class UpdateProfileLoading extends ProfileState {}
+
+final class UpdateProfileSuccess extends ProfileState {}
+
+final class UpdateProfileError extends ProfileState {
+  final String message;
+  UpdateProfileError(this.message);
+}

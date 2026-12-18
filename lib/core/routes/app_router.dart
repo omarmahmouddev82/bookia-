@@ -10,6 +10,8 @@ import 'package:bookia/feature/forget_password/presentation/ui/forget_password_s
 import 'package:bookia/feature/forget_password/presentation/ui/otp_verification_screen.dart';
 import 'package:bookia/feature/forget_password/presentation/ui/create_new_password_screen.dart';
 import 'package:bookia/feature/forget_password/presentation/ui/password_changed_screen.dart';
+import 'package:bookia/feature/profile/presentation/cubit/profile_cubit.dart';
+import 'package:bookia/feature/profile/presentation/ui/edit_profile_screen.dart';
 import 'package:bookia/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/feature/home/presentation/ui/search_screen.dart';
 import 'package:bookia/feature/welcome/presentation/ui/welcome_screen.dart';
@@ -64,6 +66,15 @@ class AppRouter {
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => const PasswordChangedScreen(),
+        );
+
+      case AppRoutes.editProfileScreen:
+        final profileCubit = settings.arguments as ProfileCubit;
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider.value(
+            value: profileCubit,
+            child: const EditProfileScreen(),
+          ),
         );
 
       case AppRoutes.registerScreen:
