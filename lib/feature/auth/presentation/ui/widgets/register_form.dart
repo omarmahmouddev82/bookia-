@@ -3,6 +3,7 @@ import 'package:bookia/core/utils/app_validator.dart';
 import 'package:bookia/core/widgets/app_button.dart';
 import 'package:bookia/core/widgets/custom_text_form_felid.dart';
 import 'package:bookia/feature/auth/presentation/cubit/auth_cubit.dart';
+import 'package:bookia/core/utils/app_dialogs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,14 +36,7 @@ class _RegisterFormState extends State<RegisterForm> {
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is RegisterLoadingState) {
-          showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (context) => const AlertDialog(
-              backgroundColor: Colors.transparent,
-              content: Center(child: CircularProgressIndicator()),
-            ),
-          );
+          showLoadingDialog(context);
         } else if (state is RegisterSuccessState) {
           Navigator.pop(context);
           Navigator.pushNamedAndRemoveUntil(
@@ -52,16 +46,7 @@ class _RegisterFormState extends State<RegisterForm> {
           );
         } else if (state is RegisterErrorState) {
           Navigator.pop(context);
-          showDialog(
-            context: context,
-            builder: (context) => AlertDialog(
-              content: Text(
-                state.message,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.ltr,
-              ),
-            ),
-          );
+          showErrorDialog(context, state.message);
         }
       },
       child: Form(

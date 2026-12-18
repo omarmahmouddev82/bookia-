@@ -1,11 +1,10 @@
-import 'package:bookia/core/theme/app_color.dart';
-import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/core/utils/app_validator.dart';
 import 'package:bookia/core/widgets/app_button.dart';
 import 'package:bookia/core/widgets/custom_text_form_felid.dart';
 import 'package:bookia/feature/auth/presentation/ui/widgets/footer.dart';
 import 'package:bookia/feature/forget_password/presentation/cubit/forget_password_cubit.dart';
-import 'package:bookia/core/widgets/arrow_back.dart';
+import 'package:bookia/feature/forget_password/presentation/ui/widgets/forget_password_header.dart';
+import 'package:bookia/core/utils/app_dialogs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -37,14 +36,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
     return BlocListener<ForgetPasswordCubit, ForgetPasswordState>(
       listener: (context, state) {
         if (state is SendCodeLoading) {
-          showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (context) => const AlertDialog(
-              backgroundColor: Colors.transparent,
-              content: Center(child: CircularProgressIndicator()),
-            ),
-          );
+          showLoadingDialog(context);
         } else if (state is SendCodeSuccess) {
           Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(
@@ -52,12 +44,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
           );
         } else if (state is SendCodeError) {
           Navigator.pop(context);
-          showDialog(
-            context: context,
-            builder: (context) => AlertDialog(
-              content: Text(state.message, textAlign: TextAlign.center),
-            ),
-          );
+          showErrorDialog(context, state.message);
         }
       },
       child: buildBody(context),
@@ -77,16 +64,9 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     28.verticalSpace,
-                    const ArrowBack(),
-                    24.verticalSpace,
-                    Text("Forgot Password?", style: AppTextStyle.dmRegular30),
-                    10.verticalSpace,
-                    Text(
-                      "Don't worry! It occurs. Please enter the email address linked with your account.",
-                      style: AppTextStyle.dmRegular16.copyWith(
-                        color: AppColor.grayColor,
-                        height: 1.5,
-                      ),
+                    const ForgetPasswordHeader(
+                      title: "Forgot Password?",
+                      subtitle: "Don't worry! It occurs. Please enter the email address linked with your account.",
                     ),
                     30.verticalSpace,
                     Form(

@@ -4,6 +4,7 @@ import 'package:bookia/core/utils/app_validator.dart';
 import 'package:bookia/core/widgets/app_button.dart';
 import 'package:bookia/core/widgets/custom_text_form_felid.dart';
 import 'package:bookia/feature/auth/presentation/cubit/auth_cubit.dart';
+import 'package:bookia/core/utils/app_dialogs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -32,35 +33,17 @@ class _LoginFormState extends State<LoginForm> {
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is LoginLoadingState) {
-          showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (context) => const AlertDialog(
-              backgroundColor: Colors.transparent,
-              content: Center(child: CircularProgressIndicator()),
-            ),
-          );
-        } 
-        else if (state is LoginSuccesState) {
+          showLoadingDialog(context);
+        } else if (state is LoginSuccesState) {
           Navigator.pop(context);
           Navigator.pushNamedAndRemoveUntil(
             context,
             AppRoutes.bottomNavbarScreen,
             (route) => false,
           );
-        } 
-        else if (state is LoginErrorState) {
+        } else if (state is LoginErrorState) {
           Navigator.pop(context);
-          showDialog(
-            context: context,
-            builder: (context) => AlertDialog(
-              content: Text(
-                state.message,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.ltr,
-              ),
-            ),
-          );
+          showErrorDialog(context, state.message);
         }
       },
       child: Form(
@@ -88,8 +71,7 @@ class _LoginFormState extends State<LoginForm> {
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Password is required";
-                } 
-                else if (value.length <= 6) {
+                } else if (value.length <= 6) {
                   return "Password must be greater than 6 chars";
                 }
                 return null;
@@ -100,10 +82,7 @@ class _LoginFormState extends State<LoginForm> {
               alignment: Alignment.centerRight,
               child: InkWell(
                 onTap: () {
-                  Navigator.pushNamed(
-                    context,
-                    AppRoutes.forgetPasswordScreen,
-                  );
+                  Navigator.pushNamed(context, AppRoutes.forgetPasswordScreen);
                 },
                 borderRadius: BorderRadius.circular(4.r),
                 child: Padding(
