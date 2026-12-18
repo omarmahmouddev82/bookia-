@@ -17,6 +17,7 @@
 ## ✨ Features
 
 - 🔐 Authentication (Login / Register) with real-time error messages
+- 🔑 Forgot password flow with OTP verification
 - 🏠 Home with auto-scrolling banner sliders and best-seller books
 - 🔎 Book search
 - 📖 Book details with add to cart and wishlist
@@ -46,6 +47,22 @@
   </tr>
 </table>
 
+### Forgot Password
+<table>
+  <tr>
+    <td align="center"><b>Forgot Password</b></td>
+    <td align="center"><b>OTP Verification</b></td>
+    <td align="center"><b>New Password</b></td>
+    <td align="center"><b>Password Changed</b></td>
+  </tr>
+  <tr>
+    <td><img src="assets/images/screens/forget_password.png" width="180"></td>
+    <td><img src="assets/images/screens/otp_verification_screen.png" width="180"></td>
+    <td><img src="assets/images/screens/create_new_password.png" width="180"></td>
+    <td><img src="assets/images/screens/password_changed.png" width="180"></td>
+  </tr>
+</table>
+
 ### Home & Search
 <table>
   <tr>
@@ -62,7 +79,7 @@
   </tr>
 </table>
 
-### save & Shopping
+### Wishlist & Shopping
 <table>
   <tr>
     <td align="center"><b>Wishlist</b></td>
@@ -78,7 +95,7 @@
   </tr>
 </table>
 
-### profile
+### Profile
 <table>
   <tr>
     <td align="center"><b>Profile</b></td>
@@ -103,6 +120,9 @@
 | Assets codegen | `flutter_gen` |
 | Local storage | `shared_preferences` |
 | SVG | `flutter_svg` |
+| Splash screen | `flutter_native_splash` |
+| Firebase | `firebase_core` |
+| Network logging | `pretty_dio_logger` |
 
 ---
 
@@ -116,8 +136,8 @@ lib/
 │   ├── networking/     # Dio setup, endpoints, error handling
 │   ├── routes/         # AppRouter & route names
 │   ├── theme/          # Colors & text styles
-│   ├── utils/          # Constants & validators
-│   └── widgets/        # Reusable widgets (AppButton, ...)
+│   ├── utils/          # Constants, validators & dialogs
+│   └── widgets/        # Reusable widgets (AppButton, ArrowBack, ...)
 ├── feature/
 │   └── <feature>/
 │       ├── data/       # models, repo
