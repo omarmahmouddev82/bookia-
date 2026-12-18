@@ -19,6 +19,12 @@ import 'package:bookia/feature/update_password/presentation/ui/update_password_s
 import 'package:bookia/feature/order_history/presentation/cubit/order_history_cubit.dart';
 import 'package:bookia/feature/order_history/presentation/ui/order_history_screen.dart';
 import 'package:bookia/feature/order_history/presentation/ui/order_details_screen.dart';
+import 'package:bookia/feature/faq/presentation/cubit/faq_cubit.dart';
+import 'package:bookia/feature/faq/presentation/ui/faq_screen.dart';
+import 'package:bookia/feature/contact_us/presentation/cubit/contact_us_cubit.dart';
+import 'package:bookia/feature/contact_us/presentation/ui/contact_us_screen.dart';
+import 'package:bookia/feature/privacy_terms/presentation/ui/privacy_terms_screen.dart';
+import 'package:bookia/feature/profile/data/models/profile_response_model.dart';
 import 'package:bookia/feature/welcome/presentation/ui/welcome_screen.dart';
 import 'package:bookia/feature/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:flutter/material.dart';
@@ -134,6 +140,26 @@ class AppRouter {
             child: const OrderDetailsScreen(),
           ),
         );
+
+      case AppRoutes.faqScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => FaqCubit()..getFaqs(),
+            child: const FaqScreen(),
+          ),
+        );
+
+      case AppRoutes.contactUsScreen:
+        final profile = settings.arguments as ProfileData?;
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => ContactUsCubit(),
+            child: ContactUsScreen(profile: profile),
+          ),
+        );
+
+      case AppRoutes.privacyTermsScreen:
+        return MaterialPageRoute(builder: (_) => const PrivacyTermsScreen());
 
       default:
         return MaterialPageRoute(

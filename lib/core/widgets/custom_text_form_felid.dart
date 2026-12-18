@@ -9,7 +9,8 @@ class CustomTextFormFelid extends StatefulWidget {
   final TextEditingController? controller;
   final bool? autofocus;
   final void Function (String?)? onChanged;
-  const CustomTextFormFelid({super.key, required this.hintText, this.isPassword = false, this.validator, this.controller, this.autofocus, this.onChanged});
+  final int maxLines;
+  const CustomTextFormFelid({super.key, required this.hintText, this.isPassword = false, this.validator, this.controller, this.autofocus, this.onChanged, this.maxLines = 1});
 
   @override
   State<CustomTextFormFelid> createState() => _CustomTextFormFelidState();
@@ -27,6 +28,7 @@ class _CustomTextFormFelidState extends State<CustomTextFormFelid> {
       textDirection: TextDirection.rtl,
       textAlign: TextAlign.left,
       obscureText: widget.isPassword && isObsecure,
+      maxLines: widget.maxLines,
       decoration: InputDecoration(
         fillColor: Colors.white,
         filled: true,

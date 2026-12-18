@@ -20,4 +20,6 @@ class ApiEndpoints {
   static const String updatePassword = "update-password";
   static const String orderHistory = "order-history";
   static const String placeOrder = "place-order";
+  static const String faqs = "faqs";
+  static const String contactUs = "contact-us";
 }

@@ -14,4 +14,7 @@ class AppRoutes {
   static const String updatePasswordScreen = "update_password_screen";
   static const String orderHistoryScreen = "order_history_screen";
   static const String orderDetailsScreen = "order_details_screen";
+  static const String faqScreen = "faq_screen";
+  static const String contactUsScreen = "contact_us_screen";
+  static const String privacyTermsScreen = "privacy_terms_screen";
 }

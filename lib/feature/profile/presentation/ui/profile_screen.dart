@@ -95,9 +95,27 @@ class ProfileScreen extends StatelessWidget {
                 );
               }
             ),
-            ProfileOptionItem(title: "FAQ", onTap: () {}),
-            ProfileOptionItem(title: "Contact Us", onTap: () {}),
-            ProfileOptionItem(title: "Privacy & Terms", onTap: () {}),
+            ProfileOptionItem(
+              title: "FAQ",
+              onTap: () => Navigator.pushNamed(context, AppRoutes.faqScreen),
+            ),
+
+            // contact us, fill from profile
+            ProfileOptionItem(
+              title: "Contact Us",
+              onTap: () => Navigator.pushNamed(
+                context,
+                AppRoutes.contactUsScreen,
+                arguments: context.read<ProfileCubit>().profile,
+              ),
+            ),
+            ProfileOptionItem(
+              title: "Privacy & Terms",
+              onTap: () => Navigator.pushNamed(
+                context,
+                AppRoutes.privacyTermsScreen,
+              ),
+            ),
           ],
         ),
       ),
