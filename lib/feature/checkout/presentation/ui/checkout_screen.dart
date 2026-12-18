@@ -1,6 +1,7 @@
 import 'package:bookia/core/theme/app_color.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/core/utils/app_validator.dart';
+import 'package:bookia/feature/checkout/data/repo/checkout_repo.dart';
 import 'package:bookia/feature/checkout/presentation/ui/submit_screen.dart';
 import 'package:bookia/feature/checkout/presentation/ui/widgets/button.dart';
 import 'package:bookia/feature/checkout/presentation/ui/widgets/drop_down.dart';
@@ -24,7 +25,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final TextEditingController phoneController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  String? selectedGovernorate;
+  int? selectedGovernorate;
+  bool isLoading = false;
 
   @override
   void dispose() {
@@ -34,7 +36,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     super.dispose();
   }
 
-  void submitOrder() {
+  Future<void> submitOrder() async {
+    if (isLoading) return;
     if (!formKey.currentState!.validate()) {
       return;
     }
@@ -46,9 +49,24 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       return;
     }
 
+    setState(() => isLoading = true);
+    final error = await CheckoutRepo.placeOrder(
+      name: nameController.text.trim(),
+      phone: phoneController.text.trim(),
+      address: addressController.text.trim(),
+      governorateId: selectedGovernorate!,
+    );
+    if (!mounted) return;
+    setState(() => isLoading = false);
+    if (error != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error)),
+      );
+      return;
+    }
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => SubmitScreen()),
+      MaterialPageRoute(builder: (context) => const SubmitScreen()),
     );
   }
 
@@ -137,6 +155,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   20.verticalSpace,
                   SubmitOrderButton(
                     onPressed: submitOrder,
+                    isLoading: isLoading,
                     text: 'Submit Order',
                   ),
                   20.verticalSpace,

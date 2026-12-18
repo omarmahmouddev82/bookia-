@@ -65,7 +65,13 @@ class ProfileScreen extends StatelessWidget {
               },
             ),
             24.verticalSpace,
-            ProfileOptionItem(title: "My Order", onTap: () {}),
+            ProfileOptionItem(
+              title: "My Order",
+              onTap: () => Navigator.pushNamed(
+                context,
+                AppRoutes.orderHistoryScreen,
+              ),
+            ),
 
             // edit profile
             ProfileOptionItem(

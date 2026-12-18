@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GovernorateDropdown extends StatelessWidget {
-  final String? selectedGovernorate;
-  final ValueChanged<String?> onChanged;
+  final int? selectedGovernorate;
+  final ValueChanged<int?> onChanged;
 
   const GovernorateDropdown({
     super.key,
@@ -13,39 +13,40 @@ class GovernorateDropdown extends StatelessWidget {
     required this.onChanged,
   });
 
-  final List<String> governorates = const [
-    'Cairo',
-    'Giza',
-    'Alexandria',
-    'Qalyubia',
-    'Dakahlia',
-    'Gharbia',
-    'Monufia',
-    'Sharqia',
-    'Beheira',
-    'Kafr El Sheikh',
-    'Damietta',
-    'Port Said',
-    'Ismailia',
-    'Suez',
-    'North Sinai',
-    'South Sinai',
-    'Faiyum',
-    'Beni Suef',
-    'Minya',
-    'Asyut',
-    'Sohag',
-    'Qena',
-    'Luxor',
-    'Aswan',
-    'Red Sea',
-    'New Valley',
-    'Matrouh',
-  ];
+  // server ids
+  static const Map<int, String> governorates = {
+    1: 'Cairo',
+    2: 'Giza',
+    3: 'Alexandria',
+    4: 'Dakahlia',
+    5: 'Red Sea',
+    6: 'Beheira',
+    7: 'Fayoum',
+    8: 'Gharbiya',
+    9: 'Ismailia',
+    10: 'Menofia',
+    11: 'Minya',
+    12: 'Qaliubiya',
+    13: 'New Valley',
+    14: 'Suez',
+    15: 'Aswan',
+    16: 'Assiut',
+    17: 'Beni Suef',
+    18: 'Port Said',
+    19: 'Damietta',
+    20: 'Sharkia',
+    21: 'South Sinai',
+    22: 'Kafr Al sheikh',
+    23: 'Matrouh',
+    24: 'Luxor',
+    25: 'Qena',
+    26: 'North Sinai',
+    27: 'Sohag',
+  };
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButtonFormField<String>(
+    return DropdownButtonFormField<int>(
       initialValue: selectedGovernorate,
       dropdownColor: AppColor.white,
       isExpanded: true,
@@ -75,11 +76,11 @@ class GovernorateDropdown extends StatelessWidget {
           borderSide: BorderSide(color: AppColor.mainColor),
         ),
       ),
-      items: governorates.map((governorate) {
-        return DropdownMenuItem<String>(
-          value: governorate,
+      items: governorates.entries.map((governorate) {
+        return DropdownMenuItem<int>(
+          value: governorate.key,
           child: Text(
-            governorate,
+            governorate.value,
             style: AppTextStyle.dmRegular16,
           ),
         );

@@ -12,4 +12,6 @@ class AppRoutes {
   static const String bottomNavbarScreen = "bottom_nav_bar_screen";
   static const String editProfileScreen = "edit_profile_screen";
   static const String updatePasswordScreen = "update_password_screen";
+  static const String orderHistoryScreen = "order_history_screen";
+  static const String orderDetailsScreen = "order_details_screen";
 }
