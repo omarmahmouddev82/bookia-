@@ -1,3 +1,4 @@
+import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_color.dart';
 import 'package:bookia/core/theme/app_text_style.dart';
 import 'package:bookia/core/widgets/app_button.dart';
@@ -28,7 +29,17 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
 
   void resetPassword() {
     if (!(formKey.currentState?.validate() ?? false)) return;
-    // TODO: reset password
+    // TODO: reset password, then go
+    goToPasswordChanged();
+  }
+
+  // open success screen
+  void goToPasswordChanged() {
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      AppRoutes.passwordChangedScreen,
+      (route) => route.settings.name == AppRoutes.loginScreen,
+    );
   }
 
   @override
@@ -100,10 +111,7 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                         ),
                       ),
                       38.verticalSpace,
-                      AppButton(
-                        title: "Reset Password",
-                        onTap: resetPassword,
-                      ),
+                      AppButton(title: "Reset Password", onTap: resetPassword),
                       24.verticalSpace,
                     ],
                   ),
