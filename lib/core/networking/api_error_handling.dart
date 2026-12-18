@@ -84,4 +84,21 @@ class ApiErrorHandler {
     }
     return 'Something went wrong. Please try again.';
   }
+
+  // server error message
+  static String? serverMessage(DioException e) {
+    final data = e.response?.data;
+    if (data is! Map) return null;
+    final errors = data["errors"];
+    if (errors is Map && errors.isNotEmpty) {
+      final first = errors.values.first;
+      if (first is List && first.isNotEmpty) {
+        return first.first.toString().trim();
+      }
+    }
+    if (data["message"] != null) {
+      return data["message"].toString();
+    }
+    return null;
+  }
 }

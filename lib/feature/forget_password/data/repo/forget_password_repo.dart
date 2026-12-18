@@ -16,7 +16,7 @@ class ForgetPasswordRepo {
       }
       return "Something went wrong, please try again";
     } on DioException catch (e) {
-      return _serverMessage(e) ?? ApiErrorHandler.handle(e);
+      return ApiErrorHandler.serverMessage(e) ?? ApiErrorHandler.handle(e);
     } catch (e) {
       return ApiErrorHandler.handle(e);
     }
@@ -34,26 +34,9 @@ class ForgetPasswordRepo {
       }
       return "Something went wrong, please try again";
     } on DioException catch (e) {
-      return _serverMessage(e) ?? ApiErrorHandler.handle(e);
+      return ApiErrorHandler.serverMessage(e) ?? ApiErrorHandler.handle(e);
     } catch (e) {
       return ApiErrorHandler.handle(e);
     }
-  }
-
-  // server error message
-  static String? _serverMessage(DioException e) {
-    final data = e.response?.data;
-    if (data is! Map) return null;
-    final errors = data["errors"];
-    if (errors is Map && errors.isNotEmpty) {
-      final first = errors.values.first;
-      if (first is List && first.isNotEmpty) {
-        return first.first.toString();
-      }
-    }
-    if (data["message"] != null) {
-      return data["message"].toString();
-    }
-    return null;
   }
 }

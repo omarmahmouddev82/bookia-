@@ -27,6 +27,9 @@ class AuthRepo {
         return "Login failed, please try again";
       }
     } 
+    on DioException catch (e) {
+      return ApiErrorHandler.serverMessage(e) ?? ApiErrorHandler.handle(e);
+    }
     catch (e) {
       return ApiErrorHandler.handle(e);
     }
@@ -61,20 +64,8 @@ class AuthRepo {
       }
     } 
     on DioException catch (e) {
-      final data = e.response?.data;
-      if (data is Map) {
-        final errors = data["errors"];
-        if (errors is Map && errors.isNotEmpty) {
-          final first = errors.values.first;
-          if (first is List && first.isNotEmpty) {
-            return first.first.toString();
-          }
-        }
-        if (data["message"] != null) {
-          return data["message"].toString();
-        }
-      }
-      return "Register Failed, Please try again";
+      return ApiErrorHandler.serverMessage(e) ??
+          "Register Failed, Please try again";
     } catch (e) {
       return "Register Failed, Please try again";
     }
