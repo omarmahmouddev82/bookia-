@@ -2,30 +2,40 @@
 
 <p align="center">
   A Flutter mobile app for an online bookstore with a complete shopping experience,
-  clean architecture, responsive layouts, and reusable components.
+  from browsing and searching books to checkout, order tracking, and profile management.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white" />
-  <img src="https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white" />
-  <img src="https://img.shields.io/badge/State-Bloc%20%2F%20Cubit-blue" />
-  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-green" />
+  <picture><img src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white" /></picture>
+  <picture><img src="https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white" /></picture>
+  <picture><img src="https://img.shields.io/badge/State-Bloc%20%2F%20Cubit-blue" /></picture>
+  <picture><img src="https://img.shields.io/badge/API-REST%20%2F%20Dio-orange" /></picture>
+  <picture><img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-green" /></picture>
 </p>
 
 ---
 
 ## ✨ Features
 
-- 🔐 Authentication (Login / Register) with real-time error messages
-- 🔑 Forgot password flow with OTP verification
-- 🏠 Home with auto-scrolling banner sliders and best-seller books
-- 🔎 Book search
+### 🔐 Authentication
+- Login and register with server error messages shown to the user
+- Forgot password flow: send code, OTP verification, new password, and success screen
+- Show / hide password in every password field
+
+### 🛍️ Shopping
+- 🏠 Home with auto-scrolling banner slider and best-seller books
+- 🔎 Book search with results screen
 - 📖 Book details with add to cart and wishlist
 - ❤️ Wishlist (add / remove)
-- 🛒 Cart with quantity controls
-- 💳 Checkout and order confirmation
-- 👤 Profile
-- 🌍 Arabic & English support
+- 🛒 Cart with quantity controls, refreshed every time the cart tab opens
+- 💳 Checkout with form validation and governorate selection, sends the order to the server
+
+### 👤 Profile
+- Profile screen with user info and options
+- ✏️ Edit profile (name, phone, city, address) with photo upload from the gallery
+- 🔒 Update password (current, new, and confirm password)
+- 📦 My Orders list with pull to refresh, empty and error states
+- 🧾 Order details with delivery address, books, and payment summary
 
 ---
 
@@ -99,9 +109,25 @@
 <table>
   <tr>
     <td align="center"><b>Profile</b></td>
+    <td align="center"><b>Edit Profile</b></td>
+    <td align="center"><b>Reset / Update Password</b></td>
   </tr>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/4bda6d91-79df-47f8-9ce0-168e6e81add5" width="180"></td>
+    <td><img src="assets/images/screens/edit_profile.png" width="180"></td>
+    <td><img src="assets/images/screens/update_password.png" width="180"></td>
+  </tr>
+</table>
+
+### Orders
+<table>
+  <tr>
+    <td align="center"><b>My Orders</b></td>
+    <td align="center"><b>Order Details</b></td>
+  </tr>
+  <tr>
+    <td><img src="assets/images/screens/order_history.png" width="180"></td>
+    <td><img src="assets/images/screens/order_details.png" width="180"></td>
   </tr>
 </table>
 
@@ -114,15 +140,16 @@
 | Framework | Flutter & Dart |
 | State management | `flutter_bloc` (Cubit) |
 | Networking | `dio` |
-| Localization | `easy_localization` |
+| Network logging | `pretty_dio_logger` |
+| Local storage | `shared_preferences` (user token) |
+| Image picking | `image_picker` (profile photo) |
 | Responsive UI | `flutter_screenutil` |
 | Loading UI | `skeletonizer` |
+| Localization | `easy_localization` |
 | Assets codegen | `flutter_gen` |
-| Local storage | `shared_preferences` |
 | SVG | `flutter_svg` |
 | Splash screen | `flutter_native_splash` |
 | Firebase | `firebase_core` |
-| Network logging | `pretty_dio_logger` |
 
 ---
 
@@ -133,19 +160,58 @@ The project follows a feature-first structure with a clean separation between da
 ```
 lib/
 ├── core/
-│   ├── networking/     # Dio setup, endpoints, error handling
-│   ├── routes/         # AppRouter & route names
-│   ├── theme/          # Colors & text styles
-│   ├── utils/          # Constants, validators & dialogs
-│   └── widgets/        # Reusable widgets (AppButton, ArrowBack, ...)
+│   ├── networking/       # Dio setup, endpoints, error handling
+│   ├── routes/           # AppRouter & route names
+│   ├── services/         # Local storage helper
+│   ├── theme/            # Colors & text styles
+│   ├── utils/            # Constants, validators & dialogs
+│   └── widgets/          # Reusable widgets (AppButton, ArrowBack, ...)
 ├── feature/
-│   └── <feature>/
-│       ├── data/       # models, repo
+│   ├── auth/             # Login & register
+│   ├── forget_password/  # Send code, OTP, new password
+│   ├── welcome/          # Welcome screen
+│   ├── bottom_nav_bar/   # Main tabs
+│   ├── home/             # Home & search
+│   ├── book_details/     # Book details
+│   ├── wishlist/         # Wishlist
+│   ├── cart/             # Cart
+│   ├── checkout/         # Checkout & place order
+│   ├── profile/          # Profile & edit profile
+│   ├── update_password/  # Update password
+│   └── order_history/    # My orders & order details
+│       ├── data/         # models, repo
 │       └── presentation/
-│           ├── cubit/  # state management
-│           └── ui/     # screens & widgets
-└── gen/                # Generated assets
+│           ├── cubit/    # state management
+│           └── ui/       # screens & widgets
+└── gen/                  # Generated assets
 ```
+
+### 🔄 Data Flow
+
+```
+UI (Screen)  →  Cubit  →  Repo  →  Dio  →  API
+     ↑                                     │
+     └──────────── States ←────────────────┘
+```
+
+- The screen asks the **Cubit**, the Cubit calls the **repo**, and the repo calls the API with **Dio**.
+- The Cubit emits a state (Loading / Success / Error) and the screen rebuilds from it.
+- Each feature talks to the API through its own **repo**, and the UI listens to a **Cubit**.
+- Screens that share data share one Cubit (for example Profile and Edit Profile).
+- Navigation uses named routes from `AppRouter`.
+
+---
+
+## ⚠️ Server Notes
+
+The backend has some issues outside the app, so a few parts use a temporary fallback.
+Each one is marked in the code with a `// Temporary` or `// Server issue` comment.
+
+| Endpoint | Problem | What the app does |
+|---|---|---|
+| `forget-password` | Returns 500 and no email is sent | The flow moves through the screens without the code check |
+| `place-order` | Returns 500 | Checkout still goes to the success screen |
+| `order-history` | Empty, since no order can be placed | Shows demo orders; real orders show automatically when they exist |
 
 ---
 
@@ -168,6 +234,11 @@ dart run build_runner build
 
 # 5. Run the app
 flutter run
+```
+
+```bash
+# Run the tests
+flutter test
 ```
 
 ---
