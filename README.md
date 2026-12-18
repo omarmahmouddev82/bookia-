@@ -36,6 +36,9 @@
 - 🔒 Update password (current, new, and confirm password)
 - 📦 My Orders list with pull to refresh, empty and error states
 - 🧾 Order details with delivery address, books, and payment summary
+- ❓ FAQ with expandable questions and answers
+- ✉️ Contact us form, with name and email filled from the profile
+- 📄 Privacy & terms
 
 ---
 
@@ -131,6 +134,20 @@
   </tr>
 </table>
 
+### Help & Support
+<table>
+  <tr>
+    <td align="center"><b>FAQ</b></td>
+    <td align="center"><b>Contact Us</b></td>
+    <td align="center"><b>Privacy & Terms</b></td>
+  </tr>
+  <tr>
+    <td><img src="assets/images/screens/faq.png" width="180"></td>
+    <td><img src="assets/images/screens/contact_us.png" width="180"></td>
+    <td><img src="assets/images/screens/privacy_terms.png" width="180"></td>
+  </tr>
+</table>
+
 ---
 
 ## 🛠️ Tech Stack
@@ -178,6 +195,9 @@ lib/
 │   ├── checkout/         # Checkout & place order
 │   ├── profile/          # Profile & edit profile
 │   ├── update_password/  # Update password
+│   ├── faq/              # FAQ
+│   ├── contact_us/       # Contact us form
+│   ├── privacy_terms/    # Privacy & terms
 │   └── order_history/    # My orders & order details
 │       ├── data/         # models, repo
 │       └── presentation/
@@ -212,6 +232,8 @@ Each one is marked in the code with a `// Temporary` or `// Server issue` commen
 | `forget-password` | Returns 500 and no email is sent | The flow moves through the screens without the code check |
 | `place-order` | Returns 500 | Checkout still goes to the success screen |
 | `order-history` | Empty, since no order can be placed | Shows demo orders; real orders show automatically when they exist |
+| `faqs` | Returns an empty list | Shows demo questions; real questions show automatically when they exist |
+| Privacy & Terms | No endpoint in the API | Shows static text |
 
 ---
 
