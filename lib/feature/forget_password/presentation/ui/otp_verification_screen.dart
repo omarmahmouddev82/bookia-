@@ -39,7 +39,18 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
       );
       return;
     }
-    context.read<ForgetPasswordCubit>().checkCode(email, codeController.text);
+    // TODO: remove, server 500
+    goToNewPassword();
+    // context.read<ForgetPasswordCubit>().checkCode(email, codeController.text);
+  }
+
+  // open new password screen
+  void goToNewPassword() {
+    Navigator.pushNamed(
+      context,
+      AppRoutes.createNewPasswordScreen,
+      arguments: codeController.text,
+    );
   }
 
   @override
@@ -50,9 +61,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
           showLoadingDialog(context);
         } else if (state is CheckCodeSuccess) {
           Navigator.pop(context);
-          // TODO: go to new password
-          ScaffoldMessenger.of(context)
-              .showSnackBar(const SnackBar(content: Text("Code verified")));
+          goToNewPassword();
         } else if (state is CheckCodeError) {
           Navigator.pop(context);
           showErrorDialog(context, state.message);
