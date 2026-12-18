@@ -5,6 +5,7 @@ import 'package:bookia/core/widgets/app_button.dart';
 import 'package:bookia/core/widgets/custom_text_form_felid.dart';
 import 'package:bookia/feature/auth/presentation/ui/widgets/footer.dart';
 import 'package:bookia/feature/forget_password/presentation/cubit/forget_password_cubit.dart';
+import 'package:bookia/core/widgets/arrow_back.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -44,14 +45,12 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
               content: Center(child: CircularProgressIndicator()),
             ),
           );
-        } 
-        else if (state is SendCodeSuccess) {
+        } else if (state is SendCodeSuccess) {
           Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text("Code sent, check your email")),
           );
-        } 
-        else if (state is SendCodeError) {
+        } else if (state is SendCodeError) {
           Navigator.pop(context);
           showDialog(
             context: context,
@@ -78,24 +77,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     28.verticalSpace,
-                    InkWell(
-                      onTap: () => Navigator.pop(context),
-                      borderRadius: BorderRadius.circular(12.r),
-                      child: Container(
-                        width: 41.w,
-                        height: 41.h,
-                        decoration: BoxDecoration(
-                          color: AppColor.white,
-                          borderRadius: BorderRadius.circular(12.r),
-                          border: Border.all(color: AppColor.outlineGray),
-                        ),
-                        child: Icon(
-                          Icons.arrow_back_ios_new,
-                          size: 18.r,
-                          color: AppColor.black,
-                        ),
-                      ),
-                    ),
+                    const ArrowBack(),
                     24.verticalSpace,
                     Text("Forgot Password?", style: AppTextStyle.dmRegular30),
                     10.verticalSpace,
