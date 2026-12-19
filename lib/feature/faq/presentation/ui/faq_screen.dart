@@ -19,7 +19,6 @@ class FaqScreen extends StatelessWidget {
           child: Column(
             children: [
               28.verticalSpace,
-              // title in center => stack
               Stack(
                 alignment: Alignment.center,
                 children: [

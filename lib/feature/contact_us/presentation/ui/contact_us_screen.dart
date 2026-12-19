@@ -58,13 +58,15 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
       listener: (context, state) {
         if (state is ContactUsLoading) {
           showLoadingDialog(context);
-        } else if (state is ContactUsSuccess) {
+        } 
+        else if (state is ContactUsSuccess) {
           Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text("Message sent successfully")),
           );
           Navigator.pop(context);
-        } else if (state is ContactUsError) {
+        } 
+        else if (state is ContactUsError) {
           Navigator.pop(context);
           showErrorDialog(context, state.message);
         }
